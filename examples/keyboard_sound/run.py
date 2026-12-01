@@ -1,4 +1,4 @@
-"""Print each character and play a typewriter keyboard sound."""
+"""Print each character while playing a keyboard stroke sound."""
 from pathlib import Path
 
 import nava
@@ -9,7 +9,7 @@ sound_path = Path(__file__).with_name("effect.wav")
 
 
 def sounded_nervous(ctx, text):
-    """Audible version of the nervous mode."""
+    """Play a sound while using Typio's nervous-mode timing."""
     for character in text:
         if character != "\n":
             nava.play(str(sound_path), async_mode=True)
