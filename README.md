@@ -67,6 +67,11 @@ Typio is a lightweight Python library that prints text to the terminal as if it 
 - Run `conda install sepandhaghighi::typio`
 
 
+## Examples
+
+- [Mechanical typewriter simulation](examples/README.md)
+
+
 ## Usage
 
 ### Function
