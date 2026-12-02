@@ -69,7 +69,7 @@ Typio is a lightweight Python library that prints text to the terminal as if it 
 
 ## Examples
 
-See [examples/README.md](examples/README.md) for runnable Typio examples.
+See [examples](examples/) for runnable Typio examples.
 
 
 ## Usage
