@@ -2,7 +2,7 @@
 
 ## Keyboard Sound Simulation
 
-A small custom Typio mode that starts a keyboard sound before printing each character.
+A small custom Typio mode that plays a keyboard sound while printing each character.
 
 ```bash
 python examples/keyboard_sound/run.py
