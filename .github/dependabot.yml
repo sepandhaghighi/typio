@@ -6,6 +6,7 @@ updates:
       - "requirements-dev.txt"
       - "setup.py"
       - "pyproject.toml"
+      - "examples/keyboard_sound/requirements.txt"
   schedule:
     interval: weekly
     time: "01:30"
