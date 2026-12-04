@@ -2,14 +2,19 @@
 from pathlib import Path
 
 import nava
-from typio import type_print
+from typio import type_print, TypioContext
 
 
 sound_path = Path(__file__).with_name("effect.wav")
 
 
-def sounded_nervous(ctx, text):
-    """Play a sound while using Typio's nervous-mode timing."""
+def sounded_nervous(ctx: TypioContext, text: str) -> None:
+    """
+    Play a sound while using Typio's nervous-mode timing.
+
+    :param ctx: Typio context
+    :param text: text to print
+    """
     for character in text:
         if character != "\n":
             nava.play(str(sound_path), async_mode=True)
