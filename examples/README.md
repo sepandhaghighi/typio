@@ -5,8 +5,11 @@
 A small custom Typio mode that plays a keyboard sound while printing each character.
 
 ```bash
-pip install -r examples/keyboard_sound/requirements.txt
-python examples/keyboard_sound/run.py
+pip install -r keyboard_sound/requirements.txt
+```
+
+```bash
+python keyboard_sound/run.py
 ```
 
 ## References
