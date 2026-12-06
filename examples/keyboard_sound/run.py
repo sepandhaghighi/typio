@@ -19,7 +19,7 @@ def sounded_nervous(ctx: TypioContext, text: str) -> None:
         if character != "\n":
             nava.play(str(sound_path), async_mode=True)
         ctx.emit(character)
-        ctx.sleep(delay=ctx.delay * 2 ** ctx.random.uniform(-2, 2))
+        ctx.sleep(delay=ctx.delay * 2 ** ctx.random.uniform(0, 3))
 
 
 type_print(
@@ -37,6 +37,6 @@ substitute for pistol and ball. With a philosophical flourish Cato throws himsel
 upon his sword; I quietly take to the ship. Here is nothing surprising in this.
 If they but knew it, almost all men in their degree, some time or other, cherish
 very nearly the same feelings towards the ocean with me.""",
-    delay=0.09,
+    delay=0.1,
     mode=sounded_nervous,
 )
