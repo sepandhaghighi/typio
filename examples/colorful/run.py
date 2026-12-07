@@ -10,7 +10,7 @@ console = Console()
 def rainbow(ctx: TypioContext, text: str) -> None:
     """
     Type rainbow-colored characters, shifting the colors by one each line.
-    
+
     :param ctx: Typio context
     :param text: text to print
     """
