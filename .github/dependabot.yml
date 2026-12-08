@@ -8,6 +8,7 @@ updates:
       - "pyproject.toml"
       - "examples/keyboard_sound/requirements.txt"
       - "examples/ascii_art/requirements.txt"
+      - "examples/colorful/requirements.txt"
   schedule:
     interval: weekly
     time: "01:30"
