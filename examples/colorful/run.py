@@ -22,4 +22,4 @@ def rainbow(ctx: TypioContext, text: str) -> None:
             ctx.sleep()
 
 
-type_print("\n".join(["Love is Love!"] * 7), mode=rainbow, delay=0.06)
+type_print("\n".join(["Love is Love!"] * 7), mode=rainbow, delay=0.09)
