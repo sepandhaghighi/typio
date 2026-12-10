@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 - Typewriter sound example
 - Animated ASCII art example
+- Colorful typing example
 ## [1.5] - 2026-11-24
 ### Added
 - Anaconda publish workflow
