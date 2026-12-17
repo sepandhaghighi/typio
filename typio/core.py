@@ -102,6 +102,16 @@ class _TypioPrinter:
         self._out = out
         self._flush = flush
         self._random = random.Random(seed)
+    
+    def _run_builtin_mode(self, mode: TypeMode, text: str) -> None:
+        """
+        Run a built-in typing mode.
+
+        :param mode: typing mode to run
+        :param text: text to emit
+        """
+        handler = getattr(self, "_mode_{mode}".format(mode=mode.value.replace('-', '_')))
+        handler(text)
 
     def write(self, text: str) -> int:
         """
