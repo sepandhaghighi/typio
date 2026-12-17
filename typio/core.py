@@ -182,8 +182,7 @@ class _TypioPrinter:
         :param text: text to emit
         """
         mode = self._random.choice(SAFE_MODES)
-        handler = getattr(self, "_mode_{mode}".format(mode=mode.value.replace('-', '_')))
-        handler(text)
+        self._run_builtin_mode(mode, text)
 
     def _mode_char(self, text: str) -> None:
         """
