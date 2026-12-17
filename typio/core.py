@@ -123,8 +123,7 @@ class _TypioPrinter:
             ctx = TypioContext(self)
             self._mode(ctx, text)
         else:
-            handler = getattr(self, "_mode_{mode}".format(mode=self._mode.value.replace('-', '_')))
-            handler(text)
+            self._run_builtin_mode(self._mode, text)
         return len(text)
 
     def flush(self) -> None:
