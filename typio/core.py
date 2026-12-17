@@ -173,8 +173,7 @@ class _TypioPrinter:
         """
         modes = [mode for mode in TypeMode if mode not in [TypeMode.RANDOM, TypeMode.RANDOM_SAFE]]
         mode = self._random.choice(modes)
-        handler = getattr(self, "_mode_{mode}".format(mode=mode.value.replace('-', '_')))
-        handler(text)
+        self._run_builtin_mode(mode, text)
 
     def _mode_random_safe(self, text: str) -> None:
         """
