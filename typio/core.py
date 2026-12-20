@@ -102,6 +102,16 @@ class _TypioPrinter:
         self._out = out
         self._flush = flush
         self._random = random.Random(seed)
+    
+    def _run_builtin_mode(self, mode: TypeMode, text: str) -> None:
+        """
+        Run a built-in typing mode.
+
+        :param mode: typing mode to run
+        :param text: text to emit
+        """
+        handler = getattr(self, "_mode_{mode}".format(mode=mode.value.replace('-', '_')))
+        handler(text)
 
     def write(self, text: str) -> int:
         """
@@ -113,8 +123,7 @@ class _TypioPrinter:
             ctx = TypioContext(self)
             self._mode(ctx, text)
         else:
-            handler = getattr(self, "_mode_{mode}".format(mode=self._mode.value.replace('-', '_')))
-            handler(text)
+            self._run_builtin_mode(self._mode, text)
         return len(text)
 
     def flush(self) -> None:
@@ -164,8 +173,7 @@ class _TypioPrinter:
         """
         modes = [mode for mode in TypeMode if mode not in [TypeMode.RANDOM, TypeMode.RANDOM_SAFE]]
         mode = self._random.choice(modes)
-        handler = getattr(self, "_mode_{mode}".format(mode=mode.value.replace('-', '_')))
-        handler(text)
+        self._run_builtin_mode(mode, text)
 
     def _mode_random_safe(self, text: str) -> None:
         """
@@ -174,8 +182,7 @@ class _TypioPrinter:
         :param text: text to emit
         """
         mode = self._random.choice(SAFE_MODES)
-        handler = getattr(self, "_mode_{mode}".format(mode=mode.value.replace('-', '_')))
-        handler(text)
+        self._run_builtin_mode(mode, text)
 
     def _mode_char(self, text: str) -> None:
         """
