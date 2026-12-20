@@ -61,7 +61,7 @@ def _validate(
             raise TypioValidationError(INVALID_BYTE_ERROR)
 
     _validate_non_negative_number(delay, INVALID_DELAY_ERROR)
-    
+
     _validate_non_negative_number(jitter, INVALID_JITTER_ERROR)
 
     if not isinstance(mode, TypeMode) and not callable(mode):
@@ -672,12 +672,10 @@ class TypioContext:
         :param jitter: random jitter added/subtracted from delay
         """
         if delay is not None:
-            if isinstance(delay, bool) or not isinstance(delay, (int, float)) or delay < 0:
-                raise TypioValidationError(INVALID_DELAY_ERROR)
+            _validate_non_negative_number(delay, INVALID_DELAY_ERROR)
 
         if jitter is not None:
-            if isinstance(jitter, bool) or not isinstance(jitter, (int, float)) or jitter < 0:
-                raise TypioValidationError(INVALID_JITTER_ERROR)
+            _validate_non_negative_number(jitter, INVALID_JITTER_ERROR)
 
         self._printer._sleep(delay=delay, jitter=jitter)
 
