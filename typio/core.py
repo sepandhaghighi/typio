@@ -60,11 +60,9 @@ def _validate(
         except Exception:
             raise TypioValidationError(INVALID_BYTE_ERROR)
 
-    if isinstance(delay, bool) or not isinstance(delay, (int, float)) or delay < 0:
-        raise TypioValidationError(INVALID_DELAY_ERROR)
-
-    if isinstance(jitter, bool) or not isinstance(jitter, (int, float)) or jitter < 0:
-        raise TypioValidationError(INVALID_JITTER_ERROR)
+    _validate_non_negative_number(delay, INVALID_DELAY_ERROR)
+    
+    _validate_non_negative_number(jitter, INVALID_JITTER_ERROR)
 
     if not isinstance(mode, TypeMode) and not callable(mode):
         raise TypioValidationError(INVALID_MODE_ERROR)
