@@ -18,6 +18,17 @@ from .params import SAFE_MODES
 from .errors import TypioValidationError, TypioRuntimeError
 
 
+def _validate_non_negative_number(value: Any, error: str) -> None:
+    """
+    Validate a non-negative number.
+
+    :param value: input value
+    :param error: error message
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
+        raise TypioValidationError(error)
+
+
 def _validate(
     text: Any,
     delay: Any,
