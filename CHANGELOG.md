@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - `README.md` updated
 - Built-in typing mode dispatch refactored
+- Validation system modified
+- `TypioContext.sleep` method modified
 ## [1.5] - 2026-11-24
 ### Added
 - Anaconda publish workflow
