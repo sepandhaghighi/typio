@@ -320,13 +320,12 @@ class _TypioPrinter:
                 self._sleep(delay=self._delay * 1.25)
                 extra_chars = []
                 decay_rate = 0.6
-                current_j = i + 1
-                while current_j < len(text) and self._random.random() < (decay_rate ** (len(extra_chars) + 1)):
-                    next_char = text[current_j]
+                for next_char in text[i + 1:]:
+                    if self._random.random() >= (decay_rate ** (len(extra_chars) + 1)):
+                        break
                     self._emit(next_char)
                     extra_chars.append(next_char)
                     self._sleep(delay=self._delay * 1.5)
-                    current_j += 1
 
                 self._sleep(delay=self._delay * 4)
                 total_to_delete = len(extra_chars) + 1
