@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Built-in typing mode dispatch refactored
 - Validation system modified
 - `TypioContext.sleep` method modified
+- `FAT_FINGER` mode refactored
 ## [1.5] - 2026-11-24
 ### Added
 - Anaconda publish workflow
